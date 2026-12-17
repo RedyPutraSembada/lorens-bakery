@@ -1,26 +1,114 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Lorens Bakery Editorial Brand Tokens (from Figma Lorens Tokens) */
+  --bg-cream: #faf5ea;
+  --bg-surface: #ffffff;
+  --bg-oat: #f1e8d8;
+  --bg-navy: #0f284e;
+  --bg-navy-deep: #0a1c38;
+  --brand-navy: #132b52;
+  --brand-gold: #c47a2c;
+  --brand-gold-soft: #f7ebd9;
+  --accent-whatsapp: #1c874b;
+  --accent-whatsapp-soft: #e8f7ee;
+  --text-primary: #162033;
+  --text-secondary: #566074;
+  --text-muted: #848c9c;
+  --text-inverse: #faf5ea;
+  --border-subtle: #e6dccb;
+  --border-strong: #cfc2ac;
+
+  /* shadcn/ui semantic mapping */
+  --background: #faf5ea;
+  --foreground: #162033;
+  --card: #ffffff;
+  --card-foreground: #162033;
+  --popover: #ffffff;
+  --popover-foreground: #162033;
+  --primary: #0f284e;
+  --primary-foreground: #faf5ea;
+  --secondary: #f1e8d8;
+  --secondary-foreground: #132b52;
+  --muted: #f1e8d8;
+  --muted-foreground: #566074;
+  --accent: #f7ebd9;
+  --accent-foreground: #132b52;
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+  --border: #e6dccb;
+  --input: #e6dccb;
+  --ring: #c47a2c;
+  --radius: 1rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-cream: var(--bg-cream);
+  --color-oat: var(--bg-oat);
+  --color-navy: var(--bg-navy);
+  --color-navy-deep: var(--bg-navy-deep);
+  --color-brand-navy: var(--brand-navy);
+  --color-gold: var(--brand-gold);
+  --color-gold-soft: var(--brand-gold-soft);
+  --color-wa: var(--accent-whatsapp);
+  --color-wa-soft: var(--accent-whatsapp-soft);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, Cambria, serif;
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased selection:bg-gold-soft selection:text-brand-navy;
+  }
+  h1, h2, h3 {
+    @apply font-serif tracking-tight;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.shadow-editorial {
+  box-shadow: 0 8px 24px rgba(15, 31, 56, 0.06);
+}
+
+.shadow-floating {
+  box-shadow: 0 16px 40px -4px rgba(15, 31, 56, 0.12);
 }
