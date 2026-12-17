@@ -62,7 +62,7 @@ export default function HomePage() {
               </span>
 
               <h1 className="mt-5 font-serif text-4xl font-bold leading-[1.12] text-cream sm:text-5xl lg:text-[56px]">
-                Hangatnya Roti Artisanal &amp; Kue Spesial Setiap Hari.
+                Bread,Cake & Coffee.
               </h1>
 
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-cream/90 sm:text-base">
